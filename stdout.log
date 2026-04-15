@@ -1,0 +1,17 @@
+1. Loading custom OSM EVRP data...
+Loading RL4CO Model...
+Warning: Checkpoint not found at E:\rp_project\AEDRL-main\logs\test\runs\2025-12-08_09-27-08\checkpoints\last.ckpt. Using untrained policy for demonstration.
+
+2. Solving EVRP Macro Route...
+Mean reward for greedy: -19.1230
+Time: 0.3747s
+
+3. Tactical & Operational Phase (Eco-Routing & Eco-Coaching)...
+Loading street network for Madurai, TamilNadu, India to find physical paths...
+Total Travel Distance: 276.68 km
+Total Travel Time: 35594.51 s
+Total Energy Consumption: 1.0528 kWh
+Average Speed: 7.77 m/s
+=============================================================
+Generating Animation... This might take a while.
+Saved synchronized parallel animation to data/eco_driving_animation.gif

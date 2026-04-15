@@ -1,0 +1,90 @@
+﻿python : Loading training 
+dataset from file. This may 
+not be desired in RL since 
+the dataset is fixed and the 
+agent will not be able to 
+explore new states
+At line:1 char:1
++ python 
+visualize_osm_eco_driving.py 
+2>&1 | Out-File -Encoding 
+utf8 ou ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (Loading  
+   trainin...lore new stat   
+ es:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+C:\Users\Shiek Yaacop N\AppDa
+ta\Local\Programs\Python\Pyth
+on312\Lib\site-packages\light
+ning\pytorch\utilities\parsin
+g.py:210: Attribute 'env' is 
+an instance of `nn.Module` 
+and is already saved during 
+checkpointing. It is 
+recommended to ignore them 
+using `self.save_hyperparamet
+ers(ignore=['env'])`.
+C:\Users\Shiek Yaacop N\AppDa
+ta\Local\Programs\Python\Pyth
+on312\Lib\site-packages\light
+ning\pytorch\utilities\parsin
+g.py:210: Attribute 'policy' 
+is an instance of 
+`nn.Module` and is already 
+saved during checkpointing. 
+It is recommended to ignore 
+them using `self.save_hyperpa
+rameters(ignore=['policy'])`.
+1. Loading custom OSM EVRP data...
+Loading RL4CO Model...
+Warning: Checkpoint not found at checkpoints/am-evrp.ckpt. Using untrained policy for demonstration.
+
+2. Solving EVRP Macro Route...
+
+Running greedy:   0%|        
+  | 0/1 [00:00<?, ?it/s]
+Running greedy: 
+100%|##########| 1/1 
+[00:01<00:00,  1.12s/it]
+Running greedy: 
+100%|##########| 1/1 
+[00:01<00:00,  1.13s/it]
+Mean reward for greedy: -13.3193
+Time: 1.1295s
+
+3. Tactical & Operational Phase (Eco-Routing & Eco-Coaching)...
+Loading street network for Piedmont, California, USA to find physical paths...
+
+Eco-Driving Segments:   0%|  
+        | 0/34 [00:00<?, 
+?it/s]
+Eco-Driving Segments:  
+18%|#7        | 6/34 
+[00:00<00:00, 54.01it/s]
+Eco-Driving Segments:  
+35%|###5      | 12/34 
+[00:00<00:00, 45.27it/s]
+Eco-Driving Segments:  
+50%|#####     | 17/34 
+[00:00<00:00, 43.74it/s]
+Eco-Driving Segments:  
+74%|#######3  | 25/34 
+[00:00<00:00, 54.54it/s]
+Eco-Driving Segments: 
+100%|##########| 34/34 
+[00:00<00:00, 59.57it/s]
+
+=== Real-World Hierarchical Eco-Driving Framework Results ===
+Total Travel Time: 340.00 s
+Total Energy Consumption: 0.1488 kWh
+Average Speed: 10.03 m/s
+=============================================================
+Saved velocity profile graph to 'data/velocity_profile.png'
+Drawing route map with Folium...
+Saved map visualization to 'data/osm_route_map.html'

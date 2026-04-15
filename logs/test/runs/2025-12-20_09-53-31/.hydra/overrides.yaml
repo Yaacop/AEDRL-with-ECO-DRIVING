@@ -1,0 +1,3 @@
+- train=False
+- test=True
+- model=clh_pomo

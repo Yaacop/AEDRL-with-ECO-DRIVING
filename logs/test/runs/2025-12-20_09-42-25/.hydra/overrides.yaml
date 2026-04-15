@@ -1,0 +1,3 @@
+- train=True
+- test=False
+- model=deepaco

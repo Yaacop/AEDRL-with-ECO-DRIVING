@@ -1,0 +1,2 @@
+epoch,step,test/max_aug_reward,test/max_reward,test/reward
+0,0,-36.49758529663086,-37.91415786743164,-39.59495162963867

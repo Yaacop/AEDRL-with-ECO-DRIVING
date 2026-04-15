@@ -1,0 +1,38 @@
+[2026-01-21 14:33:26,356][rl4co.utils.utils][INFO] - Enforcing tags! <cfg.extras.enforce_tags=True>
+[2026-01-21 14:33:26,363][rl4co.utils.utils][INFO] - Printing config tree with Rich! <cfg.extras.print_config=True>
+[2026-01-21 14:33:26,415][rl4co.tasks.train][INFO] - Instantiating environment <rl4co.envs.EVRPEnv>
+[2026-01-21 14:33:26,924][rl4co.tasks.train][INFO] - Instantiating model <rl4co.models.CLH_pomo>
+[2026-01-21 14:33:27,677][rl4co.data.transforms][INFO] - Features not passed, defaulting to 'locs'
+[2026-01-21 14:33:27,677][rl4co.tasks.train][INFO] - Instantiating callbacks...
+[2026-01-21 14:33:27,677][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.ModelCheckpoint>
+[2026-01-21 14:33:27,682][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichModelSummary>
+[2026-01-21 14:33:27,682][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichProgressBar>
+[2026-01-21 14:33:27,682][rl4co.utils.instantiators][INFO] - Instantiating callback <rl4co.utils.callbacks.speed_monitor.SpeedMonitor>
+[2026-01-21 14:33:27,685][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.LearningRateMonitor>
+[2026-01-21 14:33:27,685][rl4co.tasks.train][INFO] - Instantiating loggers...
+[2026-01-21 14:33:27,685][rl4co.utils.instantiators][INFO] - Instantiating logger <lightning.pytorch.loggers.csv_logs.CSVLogger>
+[2026-01-21 14:33:27,688][rl4co.tasks.train][INFO] - Instantiating trainer...
+[2026-01-21 14:33:27,720][rl4co.tasks.train][INFO] - Logging hyperparameters!
+[2026-01-21 14:33:27,733][rl4co.tasks.train][INFO] - Starting training!
+[2026-01-21 14:33:27,765][rl4co.models.rl.common.base][INFO] - Setting up batch sizes for train/val/test
+[2026-01-21 14:33:27,766][rl4co.models.rl.common.base][INFO] - Setting up datasets
+[2026-01-21 14:33:30,667][rl4co.envs.common.base][INFO] - Loading val dataset from E:\rp_project\AEDRL-main/data/evrp\set1/E-n101-k8.evrp
+[2026-01-21 14:33:30,669][rl4co.envs.common.base][INFO] - Loading test dataset from E:\rp_project\AEDRL-main/data/evrp\set2/E-n30-k3-s7.evrp
+[2026-01-21 14:33:30,790][rl4co.models.rl.common.base][INFO] - Instantiating optimizer <Adam>
+[2026-01-21 14:33:30,792][rl4co.models.rl.common.base][INFO] - Instantiating LR scheduler <MultiStepLR>
+[2026-01-21 14:33:32,522][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[ 72,   2,  10,  11,   0,  33,  12,  19,  99,   6,  15,   1,  14,   1,
+          16,  20,   2,  17,  22,   1,  23,  24,  21,  30,   4,  18,   5,  73,
+           2,  69,   0,  55,  25,   1,  26,  27,  28,   2,  36,  34,  64,  65,
+           7,  29,   3,  39,   1,  45,  54,   2,  40,   1,  41,  79,   6,  44,
+           0, 100,  31,   0,  93,  35,   4,  56,   2,  57,   1,  58,  91,   2,
+          74,   9,  75,  43,   0,  13,  37,  38,  89,   8,  71,   1,  77,   4,
+          80,   6,  90,  88,   0,  48,  76,   4,   0,  32,   0,  81,   0,  94,
+           0,  63,   0,  84,  82,  83,  96, 103,  68, 107,   1,   0,  50,  86,
+           5,   0,  67,  66,  52,  49,   0,  95,  62,   0,  85,  59,  60,  42,
+          98,   0, 104,  51, 106, 109,  47,  53,   1,   0, 102,  46, 105, 108,
+         101,  70,  61,   0,  78,  87,   0,  97,   0,  92,   0,   0,   0,   0,
+           0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+           0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
+           0,   0,   0,   0,   0,   0,   0,   0,   0,   0]], device='cuda:0')
+[2026-01-21 14:33:58,286][rl4co.utils.utils][INFO] - Output dir: E:\rp_project\AEDRL-main\logs\test\runs\2026-01-21_14-33-26
+[2026-01-21 14:33:58,286][rl4co.utils.utils][INFO] - Closing loggers...

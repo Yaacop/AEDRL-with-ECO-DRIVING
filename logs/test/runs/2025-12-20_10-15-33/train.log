@@ -1,0 +1,59 @@
+[2025-12-20 10:15:33,471][rl4co.utils.utils][INFO] - Enforcing tags! <cfg.extras.enforce_tags=True>
+[2025-12-20 10:15:33,478][rl4co.utils.utils][INFO] - Printing config tree with Rich! <cfg.extras.print_config=True>
+[2025-12-20 10:15:33,530][rl4co.tasks.train][INFO] - Instantiating environment <rl4co.envs.EVRPEnv>
+[2025-12-20 10:15:34,103][rl4co.tasks.train][INFO] - Instantiating model <rl4co.models.CLH_pomo>
+[2025-12-20 10:15:34,957][rl4co.data.transforms][INFO] - Features not passed, defaulting to 'locs'
+[2025-12-20 10:15:34,957][rl4co.tasks.train][INFO] - Instantiating callbacks...
+[2025-12-20 10:15:34,957][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.ModelCheckpoint>
+[2025-12-20 10:15:34,962][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichModelSummary>
+[2025-12-20 10:15:34,963][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichProgressBar>
+[2025-12-20 10:15:34,964][rl4co.utils.instantiators][INFO] - Instantiating callback <rl4co.utils.callbacks.speed_monitor.SpeedMonitor>
+[2025-12-20 10:15:34,966][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.LearningRateMonitor>
+[2025-12-20 10:15:34,968][rl4co.tasks.train][INFO] - Instantiating loggers...
+[2025-12-20 10:15:34,968][rl4co.utils.instantiators][INFO] - Instantiating logger <lightning.pytorch.loggers.csv_logs.CSVLogger>
+[2025-12-20 10:15:34,969][rl4co.tasks.train][INFO] - Instantiating trainer...
+[2025-12-20 10:15:35,008][rl4co.tasks.train][INFO] - Logging hyperparameters!
+[2025-12-20 10:15:35,023][rl4co.tasks.train][INFO] - Starting testing!
+[2025-12-20 10:15:35,063][rl4co.models.rl.common.base][INFO] - Setting up batch sizes for train/val/test
+[2025-12-20 10:15:35,063][rl4co.models.rl.common.base][INFO] - Setting up datasets
+[2025-12-20 10:15:37,982][rl4co.envs.common.base][INFO] - Loading val dataset from E:\rp_project\AEDRL-main/data/evrp\set1/E-n101-k8.evrp
+[2025-12-20 10:15:37,985][rl4co.envs.common.base][INFO] - Loading test dataset from E:\rp_project\AEDRL-main/data/evrp\set2/*.evrp
+[2025-12-20 10:15:37,987][rl4co.utils.utils][ERROR] - 
+Traceback (most recent call last):
+  File "E:\rp_project\AEDRL-main\rl4co\utils\utils.py", line 41, in wrap
+    metric_dict, object_dict = task_func(cfg=cfg)
+                               ^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\tasks\train.py", line 93, in run
+    trainer.test(model=model, ckpt_path=ckpt_path)
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 821, in test
+    return call._call_and_handle_interrupt(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 864, in _test_impl
+    results = self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1039, in _run
+    call._call_setup_hook(self)  # allow user to set up LightningModule in accelerator environment
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\call.py", line 110, in _call_setup_hook
+    _call_lightning_module_hook(trainer, "setup", stage=fn)
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\call.py", line 177, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\rl\common\base.py", line 150, in setup
+    self.test_dataset = self.env.dataset(
+                        ^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\envs\common\base.py", line 262, in dataset
+    td = self.load_data(f, batch_size)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\envs\routing\evrp\env.py", line 233, in load_data
+    td_load = load_evrp_to_tensordict(clean_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\data\utils.py", line 23, in load_evrp_to_tensordict
+    f = open(filename, "r")
+        ^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'E:\\rp_project\\AEDRL-main/data/evrp\\set2/*.evrp'
+[2025-12-20 10:15:37,993][rl4co.utils.utils][INFO] - Output dir: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-20_10-15-33
+[2025-12-20 10:15:37,994][rl4co.utils.utils][INFO] - Closing loggers...

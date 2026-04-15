@@ -1,0 +1,47 @@
+[2025-12-20 09:42:25,735][rl4co.utils.utils][INFO] - Enforcing tags! <cfg.extras.enforce_tags=True>
+[2025-12-20 09:42:25,748][rl4co.utils.utils][INFO] - Printing config tree with Rich! <cfg.extras.print_config=True>
+[2025-12-20 09:42:26,010][rl4co.tasks.train][INFO] - Instantiating environment <rl4co.envs.EVRPEnv>
+[2025-12-20 09:42:27,252][rl4co.tasks.train][INFO] - Instantiating model <rl4co.models.DeepACO>
+[2025-12-20 09:42:30,067][rl4co.utils.utils][ERROR] - 
+Traceback (most recent call last):
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\hydra\_internal\instantiate\_instantiate2.py", line 92, in _call_target
+    return _target_(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\zoo\deepaco\model.py", line 31, in __init__
+    policy = DeepACOPolicy(env_name=env.name, **policy_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\zoo\deepaco\policy.py", line 50, in __init__
+    encoder = NARGNNEncoder(**encoder_kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\zoo\nargnn\encoder.py", line 145, in __init__
+    env_edge_embedding(self.env_name, {"embed_dim": embed_dim, "k_sparse": k_sparse})
+  File "E:\rp_project\AEDRL-main\rl4co\models\nn\env_embeddings\edge.py", line 48, in env_edge_embedding
+    return embedding_registry[env_name](**config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\nn\env_embeddings\edge.py", line 65, in __init__
+    assert Batch is not None, (
+           ^^^^^^^^^^^^^^^^^
+AssertionError: torch_geometric not found. Please install torch_geometric using instructions from https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\rp_project\AEDRL-main\rl4co\utils\utils.py", line 41, in wrap
+    metric_dict, object_dict = task_func(cfg=cfg)
+                               ^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\tasks\train.py", line 44, in run
+    model: LightningModule = hydra.utils.instantiate(cfg.model, env)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\hydra\_internal\instantiate\_instantiate2.py", line 226, in instantiate
+    return instantiate_node(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\hydra\_internal\instantiate\_instantiate2.py", line 347, in instantiate_node
+    return _call_target(_target_, partial, args, kwargs, full_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\hydra\_internal\instantiate\_instantiate2.py", line 97, in _call_target
+    raise InstantiationException(msg) from e
+hydra.errors.InstantiationException: Error in call to target 'rl4co.models.zoo.deepaco.model.DeepACO':
+AssertionError('torch_geometric not found. Please install torch_geometric using instructions from https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html.')
+full_key: model
+[2025-12-20 09:42:30,074][rl4co.utils.utils][INFO] - Output dir: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-20_09-42-25
+[2025-12-20 09:42:30,074][rl4co.utils.utils][INFO] - Closing loggers...

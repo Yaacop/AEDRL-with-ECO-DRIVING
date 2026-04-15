@@ -1,0 +1,114 @@
+[2025-12-22 09:48:36,976][rl4co.utils.utils][INFO] - Enforcing tags! <cfg.extras.enforce_tags=True>
+[2025-12-22 09:48:36,988][rl4co.utils.utils][INFO] - Printing config tree with Rich! <cfg.extras.print_config=True>
+[2025-12-22 09:48:37,284][rl4co.tasks.train][INFO] - Instantiating environment <rl4co.envs.EVRPEnv>
+[2025-12-22 09:48:38,635][rl4co.tasks.train][INFO] - Instantiating model <rl4co.models.CLH_pomo>
+[2025-12-22 09:48:41,689][rl4co.data.transforms][INFO] - Features not passed, defaulting to 'locs'
+[2025-12-22 09:48:41,689][rl4co.tasks.train][INFO] - Instantiating callbacks...
+[2025-12-22 09:48:41,690][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.ModelCheckpoint>
+[2025-12-22 09:48:41,698][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichModelSummary>
+[2025-12-22 09:48:41,699][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichProgressBar>
+[2025-12-22 09:48:41,700][rl4co.utils.instantiators][INFO] - Instantiating callback <rl4co.utils.callbacks.speed_monitor.SpeedMonitor>
+[2025-12-22 09:48:41,704][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.LearningRateMonitor>
+[2025-12-22 09:48:41,705][rl4co.tasks.train][INFO] - Instantiating loggers...
+[2025-12-22 09:48:41,706][rl4co.utils.instantiators][INFO] - Instantiating logger <lightning.pytorch.loggers.csv_logs.CSVLogger>
+[2025-12-22 09:48:41,709][rl4co.tasks.train][INFO] - Instantiating trainer...
+[2025-12-22 09:48:41,763][rl4co.tasks.train][INFO] - Logging hyperparameters!
+[2025-12-22 09:48:41,827][rl4co.tasks.train][INFO] - Starting testing!
+[2025-12-22 09:48:41,885][rl4co.models.rl.common.base][INFO] - Setting up batch sizes for train/val/test
+[2025-12-22 09:48:41,886][rl4co.models.rl.common.base][INFO] - Setting up datasets
+[2025-12-22 09:48:46,042][rl4co.envs.common.base][INFO] - Loading val dataset from E:\rp_project\AEDRL-main/data/evrp\set1/E-n101-k8.evrp
+[2025-12-22 09:48:46,101][rl4co.envs.common.base][INFO] - Loading test dataset from E:\rp_project\AEDRL-main/data/evrp\-set2/E-n29-k4-s7.evrp
+[2025-12-22 09:48:46,101][rl4co.envs.common.base][ERROR] - Provided file name E:\rp_project\AEDRL-main/data/evrp\-set2/E-n29-k4-s7.evrp not found. Make sure to provide a file in the right path first or unset test_file to generate data automatically instead
+[2025-12-22 09:48:53,302][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[18,  0, 39,  ...,  0,  0,  0],
+        [44,  0, 53,  ...,  0,  0,  0],
+        [15,  0, 23,  ...,  0,  0,  0],
+        ...,
+        [25,  0, 36,  ...,  0,  0,  0],
+        [17,  0, 59,  ...,  0,  0,  0],
+        [38, 10, 34,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:03,914][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[22,  0, 19,  ...,  0,  0,  0],
+        [31, 10,  0,  ...,  0,  0,  0],
+        [17, 10,  0,  ...,  0,  0,  0],
+        ...,
+        [13, 14, 15,  ...,  0,  0,  0],
+        [32, 10, 11,  ...,  0,  0,  0],
+        [13, 11,  0,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:08,807][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[34,  0, 35,  ...,  0,  0,  0],
+        [38,  0, 39,  ...,  0,  0,  0],
+        [42,  0, 13,  ...,  0,  0,  0],
+        ...,
+        [40,  0, 41,  ...,  0,  0,  0],
+        [22, 11,  0,  ...,  0,  0,  0],
+        [51, 10,  0,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:13,920][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[25,  0, 54,  ...,  0,  0,  0],
+        [51,  0, 11,  ...,  0,  0,  0],
+        [50, 10, 19,  ...,  0,  0,  0],
+        ...,
+        [50,  0, 25,  ...,  0,  0,  0],
+        [25, 10, 20,  ...,  0,  0,  0],
+        [43,  0, 30,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:19,103][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[51, 11, 53,  ...,  0,  0,  0],
+        [40, 10,  0,  ...,  0,  0,  0],
+        [45,  0, 57,  ...,  0,  0,  0],
+        ...,
+        [13, 10,  0,  ...,  0,  0,  0],
+        [37, 29,  0,  ...,  0,  0,  0],
+        [22,  0, 46,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:24,554][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[16, 10, 18,  ...,  0,  0,  0],
+        [56,  0, 52,  ...,  0,  0,  0],
+        [30,  0, 37,  ...,  0,  0,  0],
+        ...,
+        [35,  0, 59,  ...,  0,  0,  0],
+        [53,  0, 26,  ...,  0,  0,  0],
+        [18,  0, 29,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:29,804][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[52,  0, 57,  ...,  0,  0,  0],
+        [22, 10, 11,  ...,  0,  0,  0],
+        [55,  0, 52,  ...,  0,  0,  0],
+        ...,
+        [41,  0, 17,  ...,  0,  0,  0],
+        [40,  0, 34,  ...,  0,  0,  0],
+        [48, 10,  0,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:34,703][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[14,  0, 54,  ...,  0,  0,  0],
+        [14,  0, 11,  ...,  0,  0,  0],
+        [52, 10, 11,  ...,  0,  0,  0],
+        ...,
+        [35,  0, 33,  ...,  0,  0,  0],
+        [39,  0, 40,  ...,  0,  0,  0],
+        [57,  0, 38,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:39,568][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[19,  0, 45,  ...,  0,  0,  0],
+        [59, 11,  0,  ...,  0,  0,  0],
+        [28, 10,  0,  ...,  0,  0,  0],
+        ...,
+        [26, 10,  0,  ...,  0,  0,  0],
+        [58,  0, 40,  ...,  0,  0,  0],
+        [48, 11,  0,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:44,500][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[28,  0, 10,  ...,  0,  0,  0],
+        [47, 10,  0,  ...,  0,  0,  0],
+        [54, 10, 12,  ...,  0,  0,  0],
+        ...,
+        [19,  0, 22,  ...,  0,  0,  0],
+        [11, 10,  0,  ...,  0,  0,  0],
+        [44,  0, 56,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:49,337][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[13,  0, 36,  ...,  0,  0,  0],
+        [16, 11,  0,  ...,  0,  0,  0],
+        [50, 10,  0,  ...,  0,  0,  0],
+        ...,
+        [44,  0, 50,  ...,  0,  0,  0],
+        [58,  0, 27,  ...,  0,  0,  0],
+        [18,  0, 19,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:54,356][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[39,  0, 57,  ...,  0,  0,  0],
+        [23,  0, 56,  ...,  0,  0,  0],
+        [42,  0, 23,  ...,  0,  0,  0],
+        ...,
+        [30, 10,  0,  ...,  0,  0,  0],
+        [50,  0, 54,  ...,  0,  0,  0],
+        [15,  0, 28,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:59,177][rl4co.models.zoo.clh_pomo.model][INFO] - tensor([[53,  0, 43,  ...,  0,  0,  0],
+        [27,  0, 30,  ...,  0,  0,  0],
+        [38,  0, 56,  ...,  0,  0,  0],
+        ...,
+        [39,  0, 30,  ...,  0,  0,  0],
+        [32,  0, 21,  ...,  0,  0,  0],
+        [40, 10,  0,  ...,  0,  0,  0]], device='cuda:0')
+[2025-12-22 09:49:59,448][rl4co.utils.utils][INFO] - Output dir: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-22_09-48-36
+[2025-12-22 09:49:59,449][rl4co.utils.utils][INFO] - Closing loggers...

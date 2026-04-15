@@ -1,0 +1,118 @@
+[2025-12-19 12:12:39,263][rl4co.utils.utils][INFO] - Enforcing tags! <cfg.extras.enforce_tags=True>
+[2025-12-19 12:12:39,270][rl4co.utils.utils][INFO] - Printing config tree with Rich! <cfg.extras.print_config=True>
+[2025-12-19 12:12:39,319][rl4co.tasks.train][INFO] - Instantiating environment <rl4co.envs.EVRPEnv>
+[2025-12-19 12:12:39,821][rl4co.tasks.train][INFO] - Instantiating model <rl4co.models.MatNet>
+[2025-12-19 12:12:40,514][rl4co.models.zoo.matnet.policy][ERROR] - env_name evrp is not originally implemented in MatNet
+[2025-12-19 12:12:40,545][rl4co.models.common.constructive.base][ERROR] - Found 4 unused kwargs: {'embed_dim': 256, 'num_encoder_layers': 5, 'num_heads': 16, 'normalization': 'instance'}
+[2025-12-19 12:12:40,620][rl4co.tasks.train][INFO] - Instantiating callbacks...
+[2025-12-19 12:12:40,621][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.ModelCheckpoint>
+[2025-12-19 12:12:40,625][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichModelSummary>
+[2025-12-19 12:12:40,626][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichProgressBar>
+[2025-12-19 12:12:40,626][rl4co.utils.instantiators][INFO] - Instantiating callback <rl4co.utils.callbacks.speed_monitor.SpeedMonitor>
+[2025-12-19 12:12:40,629][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.LearningRateMonitor>
+[2025-12-19 12:12:40,630][rl4co.tasks.train][INFO] - Instantiating loggers...
+[2025-12-19 12:12:40,630][rl4co.utils.instantiators][INFO] - Instantiating logger <lightning.pytorch.loggers.csv_logs.CSVLogger>
+[2025-12-19 12:12:40,631][rl4co.tasks.train][INFO] - Instantiating trainer...
+[2025-12-19 12:12:40,669][rl4co.tasks.train][INFO] - Logging hyperparameters!
+[2025-12-19 12:12:40,682][rl4co.tasks.train][INFO] - Starting training!
+[2025-12-19 12:12:40,732][rl4co.models.rl.common.base][INFO] - Setting up batch sizes for train/val/test
+[2025-12-19 12:12:40,732][rl4co.models.rl.common.base][INFO] - Setting up datasets
+[2025-12-19 12:12:43,410][rl4co.envs.common.base][INFO] - Loading val dataset from E:\rp_project\AEDRL-main/data/evrp\set1/E-n101-k8.evrp
+[2025-12-19 12:12:43,414][rl4co.envs.common.base][INFO] - Loading test dataset from E:\rp_project\AEDRL-main/data/evrp\set2/E-n29-k4-s7.evrp x1
+[2025-12-19 12:12:43,472][rl4co.models.rl.common.base][INFO] - Instantiating optimizer <Adam>
+[2025-12-19 12:12:43,474][rl4co.models.rl.common.base][INFO] - Instantiating LR scheduler <MultiStepLR>
+[2025-12-19 12:12:43,606][rl4co.utils.utils][ERROR] - 
+Traceback (most recent call last):
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\tensordict\_td.py", line 2729, in _get_str
+    return self._tensordict[key]
+           ~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'cost_matrix'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\rp_project\AEDRL-main\rl4co\utils\utils.py", line 41, in wrap
+    metric_dict, object_dict = task_func(cfg=cfg)
+                               ^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\tasks\train.py", line 78, in run
+    trainer.fit(model=model, ckpt_path=cfg.get("ckpt_path"))
+  File "E:\rp_project\AEDRL-main\rl4co\utils\trainer.py", line 146, in fit
+    super().fit(
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 584, in fit
+    call._call_and_handle_interrupt(
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 630, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1079, in _run
+    results = self._run_stage()
+              ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1121, in _run_stage
+    self._run_sanity_check()
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1150, in _run_sanity_check
+    val_loop.run()
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\loops\utilities.py", line 179, in _decorator
+    return loop_run(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\loops\evaluation_loop.py", line 146, in run
+    self._evaluation_step(batch, batch_idx, dataloader_idx, dataloader_iter)
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\loops\evaluation_loop.py", line 441, in _evaluation_step
+    output = call._call_strategy_hook(trainer, hook_name, *step_args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\call.py", line 329, in _call_strategy_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\strategies\strategy.py", line 412, in validation_step
+    return self.lightning_module.validation_step(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\rl\common\base.py", line 261, in validation_step
+    return self.shared_step(
+           ^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\zoo\pomo\model.py", line 103, in shared_step
+    out = self.policy(
+          ^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\common\constructive\base.py", line 195, in forward
+    hidden, init_embeds = self.encoder(td)
+                          ^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\zoo\matnet\encoder.py", line 213, in forward
+    row_emb, col_emb, dmat = self.init_embedding(td)
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\nn\modules\module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\nn\env_embeddings\init.py", line 89, in forward
+    dmat = td["cost_matrix"]
+           ~~^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\tensordict\base.py", line 589, in __getitem__
+    return self._get_tuple_maybe_non_tensor(idx_unravel, NO_DEFAULT)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\tensordict\base.py", line 6955, in _get_tuple_maybe_non_tensor
+    result = self._get_tuple(key, default, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\tensordict\_td.py", line 2734, in _get_tuple
+    first = self._get_str(key[0], default, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\tensordict\_td.py", line 2731, in _get_str
+    return self._default_get(key, default)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\tensordict\base.py", line 6892, in _default_get
+    raise KeyError(
+KeyError: 'key "cost_matrix" not found in TensorDict with keys [\'action_mask\', \'charge\', \'current_node\', \'demand\', \'depot\', \'done\', \'factor\', \'locs\', \'stations\', \'terminated\', \'used_capacity\', \'used_length\', \'visited\']'
+[2025-12-19 12:12:43,731][rl4co.utils.utils][INFO] - Output dir: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-19_12-12-39
+[2025-12-19 12:12:43,731][rl4co.utils.utils][INFO] - Closing loggers...

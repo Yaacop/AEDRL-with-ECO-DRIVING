@@ -1,0 +1,132 @@
+CONFIG
++-- model
+|   `-- generate_default_data: false                                                      
+|       metrics:                                                                          
+|         train:                                                                          
+|         - loss                                                                          
+|         - reward                                                                        
+|         val:                                                                            
+|         - reward                                                                        
+|         - max_reward                                                                    
+|         - max_aug_reward                                                                
+|         test:                                                                           
+|         - reward                                                                        
+|         - max_reward                                                                    
+|         - max_aug_reward                                                                
+|         log_on_step: true                                                               
+|       _target_: rl4co.models.CLH_pomo                                                   
+|       num_augment: 8                                                                    
+|       batch_size: 160                                                                   
+|       train_data_size: 160000                                                           
+|       val_data_size: 10000                                                              
+|       test_data_size: 10000                                                             
+|       optimizer_kwargs:                                                                 
+|         lr: 0.0001                                                                      
+|         weight_decay: 1.0e-06                                                           
+|       lr_scheduler: MultiStepLR                                                         
+|       lr_scheduler_kwargs:                                                              
+|         milestones:                                                                     
+|         - 80                                                                            
+|         - 95                                                                            
+|         gamma: 0.1                                                                      
+|                                                                                         
++-- callbacks
+|   `-- model_checkpoint:                                                                 
+|         _target_: lightning.pytorch.callbacks.ModelCheckpoint                           
+|         dirpath: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-18_11-06-44/checkpoints
+|         filename: epoch_{epoch:03d}                                                     
+|         monitor: val/reward                                                             
+|         verbose: false                                                                  
+|         save_last: true                                                                 
+|         save_top_k: 1                                                                   
+|         mode: max                                                                       
+|         auto_insert_metric_name: false                                                  
+|         save_weights_only: false                                                        
+|         every_n_train_steps: null                                                       
+|         train_time_interval: null                                                       
+|         every_n_epochs: null                                                            
+|         save_on_train_epoch_end: null                                                   
+|       model_summary:                                                                    
+|         _target_: lightning.pytorch.callbacks.RichModelSummary                          
+|         max_depth: 5                                                                    
+|       rich_progress_bar:                                                                
+|         _target_: lightning.pytorch.callbacks.RichProgressBar                           
+|       speed_monitor:                                                                    
+|         _target_: rl4co.utils.callbacks.speed_monitor.SpeedMonitor                      
+|         intra_step_time: true                                                           
+|         inter_step_time: true                                                           
+|         epoch_time: true                                                                
+|       learning_rate_monitor:                                                            
+|         _target_: lightning.pytorch.callbacks.LearningRateMonitor                       
+|         logging_interval: epoch                                                         
+|                                                                                         
++-- logger
+|   `-- csv:                                                                              
+|         _target_: lightning.pytorch.loggers.csv_logs.CSVLogger                          
+|         save_dir: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-18_11-06-44           
+|         name: csv/                                                                      
+|         prefix: ''                                                                      
+|       wandb:                                                                            
+|         project: rl4co                                                                  
+|         tags:                                                                           
+|         - clh_pomo                                                                      
+|         - evrp                                                                          
+|         group: evrp50                                                                   
+|         name: clh_pomo-evrp50                                                           
+|                                                                                         
++-- trainer
+|   `-- _target_: rl4co.utils.trainer.RL4COTrainer                                        
+|       default_root_dir: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-18_11-06-44     
+|       gradient_clip_val: 1.0                                                            
+|       accelerator: auto                                                                 
+|       precision: 16-mixed                                                               
+|       check_val_every_n_epoch: 1                                                        
+|       deterministic: false                                                              
+|       callbacks:                                                                        
+|       - _target_: lightning.pytorch.callbacks.ModelCheckpoint                           
+|         dirpath: E:/rp project/AEDRL-main/checkpoints                                   
+|         filename: epoch_{epoch:03d}                                                     
+|         save_last: true                                                                 
+|         every_n_epochs: 1                                                               
+|         save_on_train_epoch_end: true                                                   
+|         save_weights_only: false                                                        
+|       max_epochs: 100                                                                   
+|                                                                                         
++-- paths
+|   `-- root_dir: E:\rp_project\AEDRL-main                                                
+|       data_dir: E:\rp_project\AEDRL-main/data                                           
+|       log_dir: E:\rp_project\AEDRL-main/logs                                            
+|       output_dir: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-18_11-06-44           
+|       work_dir: E:\rp_project\AEDRL-main                                                
+|                                                                                         
++-- extras
+|   `-- ignore_warnings: false                                                            
+|       enforce_tags: true                                                                
+|       print_config: true                                                                
+|                                                                                         
++-- mode
+|   `-- test                                                                              
++-- tags
+|   `-- ['dev']                                                                           
++-- train
+|   `-- True                                                                              
++-- test
+|   `-- False                                                                             
++-- compile
+|   `-- False                                                                             
++-- ckpt_path
+|   `-- E:\rp_project\AEDRL-main\logs\test\runs\2025-12-08_09-27-08\checkpoints\last.ckpt 
++-- seed
+|   `-- 1234                                                                              
++-- matmul_precision
+|   `-- medium                                                                            
+`-- env
+    `-- _target_: rl4co.envs.EVRPEnv                                                      
+        name: evrp                                                                        
+        data_dir: E:\rp_project\AEDRL-main/data/evrp                                      
+        val_file: set1/E-n101-k8.evrp                                                     
+        test_file: set2/E-n29-k4-s7.evrp x1                                               
+        generator_params:                                                                 
+          num_loc: 50                                                                     
+          num_station: 9                                                                  
+                                                                                          

@@ -1,0 +1,58 @@
+[2025-12-18 20:55:56,780][rl4co.utils.utils][INFO] - Enforcing tags! <cfg.extras.enforce_tags=True>
+[2025-12-18 20:55:56,787][rl4co.utils.utils][INFO] - Printing config tree with Rich! <cfg.extras.print_config=True>
+[2025-12-18 20:55:56,836][rl4co.tasks.train][INFO] - Instantiating environment <rl4co.envs.EVRPEnv>
+[2025-12-18 20:55:57,343][rl4co.tasks.train][INFO] - Instantiating model <rl4co.models.CLH_pomo>
+[2025-12-18 20:55:58,228][rl4co.data.transforms][INFO] - Features not passed, defaulting to 'locs'
+[2025-12-18 20:55:58,228][rl4co.tasks.train][INFO] - Instantiating callbacks...
+[2025-12-18 20:55:58,228][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.ModelCheckpoint>
+[2025-12-18 20:55:58,234][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichModelSummary>
+[2025-12-18 20:55:58,235][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.RichProgressBar>
+[2025-12-18 20:55:58,235][rl4co.utils.instantiators][INFO] - Instantiating callback <rl4co.utils.callbacks.speed_monitor.SpeedMonitor>
+[2025-12-18 20:55:58,238][rl4co.utils.instantiators][INFO] - Instantiating callback <lightning.pytorch.callbacks.LearningRateMonitor>
+[2025-12-18 20:55:58,238][rl4co.tasks.train][INFO] - Instantiating loggers...
+[2025-12-18 20:55:58,239][rl4co.utils.instantiators][INFO] - Instantiating logger <lightning.pytorch.loggers.csv_logs.CSVLogger>
+[2025-12-18 20:55:58,240][rl4co.tasks.train][INFO] - Instantiating trainer...
+[2025-12-18 20:55:58,268][rl4co.tasks.train][INFO] - Logging hyperparameters!
+[2025-12-18 20:55:58,282][rl4co.tasks.train][INFO] - Starting training!
+[2025-12-18 20:55:58,306][rl4co.models.rl.common.base][INFO] - Setting up batch sizes for train/val/test
+[2025-12-18 20:55:58,307][rl4co.models.rl.common.base][INFO] - Setting up datasets
+[2025-12-18 20:55:58,317][rl4co.utils.utils][ERROR] - 
+Traceback (most recent call last):
+  File "E:\rp_project\AEDRL-main\rl4co\utils\utils.py", line 41, in wrap
+    metric_dict, object_dict = task_func(cfg=cfg)
+                               ^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\tasks\train.py", line 78, in run
+    trainer.fit(model=model, ckpt_path=cfg.get("ckpt_path"))
+  File "E:\rp_project\AEDRL-main\rl4co\utils\trainer.py", line 146, in fit
+    super().fit(
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 584, in fit
+    call._call_and_handle_interrupt(
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\call.py", line 49, in _call_and_handle_interrupt
+    return trainer_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 630, in _fit_impl
+    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\trainer.py", line 1039, in _run
+    call._call_setup_hook(self)  # allow user to set up LightningModule in accelerator environment
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\call.py", line 110, in _call_setup_hook
+    _call_lightning_module_hook(trainer, "setup", stage=fn)
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\lightning\pytorch\trainer\call.py", line 177, in _call_lightning_module_hook
+    output = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\models\rl\common\base.py", line 147, in setup
+    self.env.dataset(self.data_cfg["train_data_size"], phase="train")
+  File "E:\rp_project\AEDRL-main\rl4co\envs\common\base.py", line 246, in dataset
+    td = self.generator(batch_size)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\envs\common\utils.py", line 19, in __call__
+    return self._generate(batch_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\rp_project\AEDRL-main\rl4co\envs\routing\evrp\generator.py", line 105, in _generate
+    depot = self.depot_sampler.sample((*batch_size, 2)).cuda()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shiek Yaacop N\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py", line 403, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+[2025-12-18 20:55:58,354][rl4co.utils.utils][INFO] - Output dir: E:\rp_project\AEDRL-main\logs\test\runs\2025-12-18_20-55-56
+[2025-12-18 20:55:58,354][rl4co.utils.utils][INFO] - Closing loggers...

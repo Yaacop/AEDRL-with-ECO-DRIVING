@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\aravind s\Downloads\AEDRL-main (2)\AEDRL-main\visualize_osm_eco_driving.py", line 17, in <module>
+    from rl4co.envs import get_env
+  File "C:\Users\aravind s\Downloads\AEDRL-main (2)\AEDRL-main\rl4co\envs\__init__.py", line 2, in <module>
+    from rl4co.envs.common.base import RL4COEnvBase
+  File "C:\Users\aravind s\Downloads\AEDRL-main (2)\AEDRL-main\rl4co\envs\common\__init__.py", line 1, in <module>
+    from .base import RL4COEnvBase
+  File "C:\Users\aravind s\Downloads\AEDRL-main (2)\AEDRL-main\rl4co\envs\common\base.py", line 8, in <module>
+    from tensordict.tensordict import TensorDict
+  File "C:\Users\aravind s\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\tensordict\__init__.py", line 6, in <module>
+    from tensordict._lazy import LazyStackedTensorDict
+  File "C:\Users\aravind s\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\tensordict\_lazy.py", line 25, in <module>
+    from tensordict._td import _SubTensorDict, _TensorDictKeysView, TensorDict
+  File "C:\Users\aravind s\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\tensordict\_td.py", line 38, in <module>
+    from tensordict.memmap import MemoryMappedTensor
+  File "C:\Users\aravind s\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\tensordict\memmap.py", line 25, in <module>
+    from torch.multiprocessing.reductions import ForkingPickler
+ImportError: cannot import name 'ForkingPickler' from 'torch.multiprocessing.reductions' (C:\Users\aravind s\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\multiprocessing\reductions.py)
